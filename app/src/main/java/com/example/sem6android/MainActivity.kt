@@ -47,7 +47,8 @@ class MainActivity : ComponentActivity() {
 //                        AutoProgressExample()
 //                        RatingApp()
 //                        SimpleListLazyColumn()
-                        SimpleListLazyRow()
+//                        SimpleListLazyRow()
+                        SimpleGrid()
                     }
 
                 }
@@ -90,7 +91,31 @@ fun SimpleListLazyRow(){
 }
 
 //LAZY VERTICAL GRID
-
+@Composable
+fun SimpleGrid(){
+    val items=(1..20).map{"Item: $it"}
+    LazyVerticalGrid(
+        columns=GridCells.Fixed(3),
+        contentPadding=PaddingValues(8.dp)
+    ) {
+        items(items){item->
+            Card(
+                modifier = Modifier
+                    .padding(10.dp)
+            ){
+                Box(
+                contentAlignment = Alignment.Center,
+                    modifier=Modifier.fillMaxSize()
+                ){
+                    Text(
+                        text=item,
+                        color=Color.Blue
+                    )
+                }
+            }
+        }
+    }
+}
 //@Composable
 //fun NestedList(modifier: Modifier = Modifier) {
 //    val itemList = List(20) { "Nested item ${it + 1}" }
